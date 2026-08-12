@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prueba</title>
+
+    <style>
+       
+        h1{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            size: 100px;
+            
+        }
+    
+        div{
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            
+        }
+        input{
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            width: 200px;
+            text-align: center;
+            outline: none;
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        
+        
+    </style>
+
+</head>
+<body>
+
+
+
+<h1>Aquí aparecerá lo q escribas:</h1>
+
+<input type="text" id="input" placeholder="Escribe lo que quieras">
+
+
+<div id="Texto"></div>
+
+
+
+<script>
+const Input = document.getElementById("input");
+const Texto = document.getElementById("Texto");
+
+Input.addEventListener("input", function(){
+    Texto.textContent = Input.value;
+});
+</script>
+
+
+</body>
+</html>
