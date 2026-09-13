@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Experimental para Jacobo</title>
+  <style>
+    /* Estilos generales para centrar todo en la pantalla */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eff2ff 0%, #3d6586 100%);
+      color: rgb(255, 249, 249);
+      text-align: center;
+    }
+
+    /* Estilo del texto */
+    .mensaje {
+      font-size: 1.5rem;
+      max-width: 600px;
+      margin-bottom: 30px;
+      padding: 0 20px;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Estilo del botón */
+    .btn-reproducir {
+      padding: 15px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #3d6586;
+      background-color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    /* Efecto al pasar el mouse por el botón */
+    .btn-reproducir:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+      background-color: #f0f0f0;
+    }
+
+    /* Efecto al presionar el botón */
+    .btn-reproducir:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mensaje arriba -->
+  <p class="mensaje">Hola Jacobo, esta es una página experimental que hice y quiero que la pruebes (está chafa, subele el volumen al tope).</p>
+
+  <!-- Botón al centro -->
+  <button class="btn-reproducir" onclick="reproducirSonidoOnline()">🔊 Presióname</button>
+
+  <script>
+    function reproducirSonidoOnline() {
+      // Enlace directo al archivo de audio MP3 de MyInstants
+      const urlAudio = 'https://www.myinstants.com/media/sounds/no-llores-ninita.mp3';
+      const audio = new Audio(urlAudio);
+      
+      // Reproduce el sonido
+      audio.play().catch(error => {
+        console.log("Error al reproducir el audio:", error);
+      });
+
+      setTimeout(function() {
+    window.location.href = 'Preguntas.html'; // Cambia esto por la ruta de tu otra página
+  }, 10000);
+    }
+  </script>
+
+</body>
+</html>

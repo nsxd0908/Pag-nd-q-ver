@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gracias Jacobo</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eff2ff 0%, #3d6586 100%);
+      color: rgb(255, 249, 249);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mensaje {
+      font-size: 1.8rem;
+      font-weight: bold;
+      max-width: 600px;
+      margin-bottom: 30px;
+      padding: 0 20px;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .btn-festejo {
+      padding: 15px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #3d6586;
+      background-color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .btn-festejo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+      background-color: #f0f0f0;
+    }
+
+    .btn-festejo:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Estilo de las chispitas */
+    .chispita {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: explosion 1s ease-out forwards;
+    }
+
+    @keyframes explosion {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.2);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="mensaje">¡Gracias Jacobo por responder a las preguntas!</p>
+
+  <button class="btn-festejo" onclick="festejar(event)">Gracias</button>
+
+  <script>
+    function festejar(event) {
+      // 1. Reproducir sonido directo MP3
+      const urlAudio = 'https://www.myinstants.com/media/sounds/yay-sound-effect.mp3';
+      const audio = new Audio(urlAudio);
+      audio.play().catch(err => console.log("Error al reproducir:", err));
+
+      // 2. Generar animación de chispitas desde el centro del botón
+      const cantidadChispas = 30;
+      const colores = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEEAD', '#FF69B4'];
+      const rect = event.target.getBoundingClientRect();
+      const centroX = rect.left + rect.width / 2;
+      const centroY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < cantidadChispas; i++) {
+        const chispa = document.createElement('div');
+        chispa.className = 'chispita';
+        
+        // Asignar color aleatorio
+        chispa.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+        
+        // Posicionar en el botón
+        chispa.style.left = `${centroX}px`;
+        chispa.style.top = `${centroY}px`;
+
+        // Calcular dirección aleatoria en 360 grados
+        const angulo = Math.random() * Math.PI * 2;
+        const distancia = 80 + Math.random() * 120;
+        const x = Math.cos(angulo) * distancia;
+        const y = Math.sin(angulo) * distancia;
+
+        chispa.style.setProperty('--x', `${x}px`);
+        chispa.style.setProperty('--y', `${y}px`);
+
+        document.body.appendChild(chispa);
+
+        // Eliminar del DOM al terminar la animación
+        setTimeout(() => {
+          chispa.remove();
+        }, 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>

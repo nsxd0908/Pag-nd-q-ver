@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Qué prefieres, Jacobo?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eff2ff 0%, #3d6586 100%);
+      color: rgb(255, 249, 249);
+      text-align: center;
+    }
+
+    .mensaje {
+      font-size: 1.8rem;
+      font-weight: bold;
+      max-width: 600px;
+      margin-bottom: 20px;
+      padding: 0 20px;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .imagen-decorativa {
+      max-width: 320px;
+      width: 80%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      margin-bottom: 25px;
+    }
+
+    .contenedor-botones {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-reproducir {
+      padding: 15px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #3d6586;
+      background-color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .btn-reproducir:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+      background-color: #f0f0f0;
+    }
+
+    .btn-reproducir:active {
+      transform: translateY(1px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .btn-reproducir:disabled {
+      background-color: #cccccc;
+      color: #666666;
+      cursor: not-allowed;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="mensaje">Jacobo, ¿qué prefieres?</p>
+
+ 
+
+  <!-- BOTONES CON LAS PÁGINAS DE DESTINO -->
+  <div class="contenedor-botones">
+    <!-- Para la Opciones 1: Cambia 'pagina_femboy.html' por la página a donde quieres que vaya -->
+    <button class="btn-reproducir" onclick="seleccionarOpcion('https://www.myinstants.com/media/sounds/el-monte-everest-no-tiene-nada-en-contra-de-mi.mp3', 'pagina_femboy.html')">
+      1. Los Femboy
+    </button>
+
+    <!-- Para la Opción 2: Cambia 'pagina_hetero.html' por la página a donde quieres que vaya -->
+    <button class="btn-reproducir" onclick="seleccionarOpcion('https://www.myinstants.com/media/sounds/maldito-traidor.mp3', 'pagina_hetero.html')">
+      2. Las Hetero
+    </button>
+  </div>
+
+  <script>
+    function seleccionarOpcion(urlAudioDirecto, paginaDestino) {
+      const botones = document.querySelectorAll('.btn-reproducir');
+      botones.forEach(btn => btn.disabled = true);
+
+      const audio = new Audio(urlAudioDirecto);
+      audio.play().catch(error => console.log("Error al reproducir audio:", error));
+
+      // Espera 8 segundos (8000 ms) antes de redirigir
+      setTimeout(function() {
+        window.location.href = paginaDestino;
+      }, 11000);
+    }
+  </script>
+
+</body>
+</html>

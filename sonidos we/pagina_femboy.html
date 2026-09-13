@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opción Correcta</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eff2ff 0%, #3d6586 100%);
+      color: rgb(255, 249, 249);
+      text-align: center;
+    }
+
+    /* Estilo del texto */
+    .mensaje {
+      font-size: 1.8rem;
+      font-weight: bold;
+      max-width: 600px;
+      margin-bottom: 30px;
+      padding: 0 20px;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mensaje en el centro -->
+  <p class="mensaje">Jacobo estoy orgulloso, sabía que escogerías la opción correcta.</p>
+
+  <script>
+    // Se ejecuta automáticamente al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlAudio = 'https://www.myinstants.com/media/sounds/orgulloso.mp3';
+      const audio = new Audio(urlAudio);
+
+      // Intenta reproducir el sonido de inmediato
+      audio.play().catch(error => {
+        // Los navegadores a veces bloquean el audio automático sin interacción previa.
+        // Si el navegador lo bloquea, se reproducirá al hacer clic en cualquier parte.
+        console.log("Reproducción automática bloqueada por el navegador. Haz clic en la pantalla.", error);
+        document.body.addEventListener('click', () => {
+          audio.play();
+        }, { once: true });
+      });
+      // Redirige después de 10 segundos (10000 ms)
+      setTimeout(function() {
+        window.location.href = 'gracias.html'; // Cambia esto por la ruta final
+      }, 10000);
+    });
+    
+  </script>
+
+</body>
+</html>
